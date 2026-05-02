@@ -6,7 +6,11 @@
 
 <body style="background:black;color:cyan;text-align:center;font-family:monospace">
 
-<h1>JARVIS (NO SETUP)</h1>
+<h1>JARVIS IP MODE (NO HARDWARE)</h1>
+
+<input id="ip" placeholder="Βάλε IP (π.χ 192.168.1.50)">
+
+<br><br>
 
 <button onclick="start()">🎤 Speak</button>
 
@@ -20,18 +24,17 @@ function start(){
 
   rec.onresult = (e)=>{
     let text = e.results[0][0].transcript.toLowerCase();
-    document.getElementById("out").innerText = text;
+    let ip = document.getElementById("ip").value;
 
-    if(text.includes("youtube")){
-      window.open("https://youtube.com");
+    document.getElementById("out").innerText =
+      "IP: " + ip + " | " + text;
+
+    if(text.includes("άναψε")){
+      alert("SIMULATION: θα έστελνα ON στο " + ip);
     }
 
-    if(text.includes("google")){
-      window.open("https://google.com");
-    }
-
-    if(text.includes("τι είσαι")){
-      alert("Είμαι ο JARVIS σου μέσα στον browser");
+    if(text.includes("σβήσε")){
+      alert("SIMULATION: θα έστελνα OFF στο " + ip);
     }
   }
 
