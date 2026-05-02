@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JARVIS</title>
+</head>
+
+<body style="background:black;color:cyan;text-align:center;font-family:monospace">
+
+<h1>JARVIS (NO SETUP)</h1>
+
+<button onclick="start()">🎤 Speak</button>
+
+<p id="out"></p>
+
+<script>
+
+function start(){
+  const rec = new webkitSpeechRecognition();
+  rec.lang = "el-GR";
+
+  rec.onresult = (e)=>{
+    let text = e.results[0][0].transcript.toLowerCase();
+    document.getElementById("out").innerText = text;
+
+    if(text.includes("youtube")){
+      window.open("https://youtube.com");
+    }
+
+    if(text.includes("google")){
+      window.open("https://google.com");
+    }
+
+    if(text.includes("τι είσαι")){
+      alert("Είμαι ο JARVIS σου μέσα στον browser");
+    }
+  }
+
+  rec.start();
+}
+
+</script>
+
+</body>
+</html>
